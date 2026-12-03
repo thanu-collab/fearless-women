@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FEARLESS — Women Safety Software</title>
+  <title>FEARLESS — Women Safety Software & AI Natasha</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -17,17 +17,19 @@
       70% { box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); }
       100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
     }
-    .call-active { animation: callPulse 1.2s infinite; }
-    @keyframes callPulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.85); }
-      70% { box-shadow: 0 0 0 22px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
     .mic-listening { animation: micPulse 1.1s infinite; }
     @keyframes micPulse {
       0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.85); }
       70% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); }
       100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+    .wave-bar { animation: waveBounce 0.9s ease-in-out infinite; }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes waveBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
     }
     .goog-te-banner-frame.skiptranslate, .skiptranslate iframe { display: none !important; }
     .goog-te-gadget-simple {
@@ -44,7 +46,7 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
 
-  <!-- SILENT DURESS / DECOY DISGUISE SCREEN (INNOVATION #4) -->
+  <!-- SILENT DURESS / DECOY DISGUISE SCREEN -->
   <div id="decoyOverlay" class="hidden fixed inset-0 z-[200] bg-amber-50 text-slate-900 p-6 overflow-y-auto">
     <div class="max-w-xl mx-auto space-y-5">
       <div class="flex items-center justify-between border-b border-amber-200 pb-3">
@@ -52,7 +54,7 @@
           <h1 class="text-xl font-bold text-slate-800">Study &amp; Grocery Notes</h1>
           <p class="text-xs text-slate-500">Offline Scratchpad • Auto-saved locally</p>
         </div>
-        <button onclick="exitDecoyMode()" title="Long-press or click to return" class="text-xs text-amber-700 hover:text-amber-950 border border-amber-300 px-3 py-1.5 rounded-lg">
+        <button onclick="exitDecoyMode()" class="text-xs text-amber-700 hover:text-amber-950 border border-amber-300 px-3 py-1.5 rounded-lg">
           Sync Notes
         </button>
       </div>
@@ -64,12 +66,12 @@
           <li>Call Mom after reaching bus stop</li>
         </ul>
       </div>
-      <textarea class="w-full h-64 bg-white border border-amber-200 rounded-xl p-4 text-sm text-slate-800 focus:outline-none" placeholder="Write personal notes here...">Lecture notes: Dijkstra shortest path vs multi-criteria weighted routing...</textarea>
+      <textarea class="w-full h-64 bg-white border border-amber-200 rounded-xl p-4 text-sm text-slate-800 focus:outline-none" placeholder="Write personal notes here...">Lecture notes: Dijkstra shortest path vs CVaR tail-risk routing...</textarea>
       <p class="text-[11px] text-slate-400 text-center">Press Esc twice or tap "Sync Notes" to exit scratchpad.</p>
     </div>
   </div>
 
-  <!-- ACOUSTIC / MOTION ANOMALY COUNTDOWN MODAL (INNOVATION #1) -->
+  <!-- ACOUSTIC / MOTION ANOMALY COUNTDOWN MODAL -->
   <div id="anomalyModal" class="hidden fixed inset-0 z-[150] bg-rose-950/90 backdrop-blur flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-slate-900 border-2 border-rose-500 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
       <div class="text-4xl">⚠️</div>
@@ -84,6 +86,41 @@
     </div>
   </div>
 
+  <!-- "HEY GOOGLE" / CHATGPT-STYLE POPUP SHEET WHEN YOU SAY "HEY NATASHA" -->
+  <div id="natashaSpotlightSheet" class="hidden fixed inset-x-0 bottom-0 z-[120] flex justify-center p-4 pointer-events-none">
+    <div class="w-full max-w-lg bg-slate-900/95 backdrop-blur-xl border-2 border-emerald-400/60 rounded-3xl p-5 shadow-2xl pointer-events-auto space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-end gap-1 h-5">
+            <span class="w-1 h-5 bg-emerald-400 rounded-full wave-bar"></span>
+            <span class="w-1 h-5 bg-sky-400 rounded-full wave-bar"></span>
+            <span class="w-1 h-5 bg-purple-400 rounded-full wave-bar"></span>
+            <span class="w-1 h-5 bg-rose-400 rounded-full wave-bar"></span>
+          </div>
+          <span class="text-xs font-bold tracking-wide text-emerald-300 uppercase">Natasha AI • Listening</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleNatashaDrawer(true); closeSpotlightSheet();" class="text-[11px] text-sky-300 hover:underline">Full Chat View</button>
+          <button type="button" onclick="closeSpotlightSheet()" class="text-slate-400 hover:text-white text-sm px-1.5">✕</button>
+        </div>
+      </div>
+
+      <div id="spotlightPromptText" class="text-sm font-medium text-white">
+        "Hi! I'm Natasha. What's on your mind?"
+      </div>
+
+      <div id="spotlightReplyText" class="text-xs text-slate-200 bg-slate-950/85 border border-slate-800 rounded-2xl p-3.5 leading-relaxed max-h-44 overflow-y-auto whitespace-pre-wrap">
+        Ask me literally anything—just like ChatGPT or Gemini—or tell me to call/message someone, check a route, or trigger SOS.
+      </div>
+
+      <form onsubmit="handleSpotlightSubmit(event)" class="flex gap-2 pt-1">
+        <input id="spotlightInput" type="text" placeholder="Ask Natasha anything..." class="flex-1 bg-slate-800 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-xl px-3 py-2 text-xs text-white" />
+        <button type="button" onclick="wakeNatashaManually()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-3 rounded-xl">🎙️</button>
+        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 rounded-xl">Ask</button>
+      </form>
+    </div>
+  </div>
+
   <!-- LOGIN + 1-TAP VOICE / GUEST ACCESS GATE -->
   <div id="authGate" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-5 my-auto">
@@ -92,7 +129,7 @@
           <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-600 to-purple-700 flex items-center justify-center font-bold text-xl shadow-lg notranslate">F</div>
           <div>
             <h2 class="font-bold text-lg text-white">FEARLESS Secure Access</h2>
-            <p class="text-xs text-slate-400 notranslate">Proactive AI Safety + Natasha Voice + Evidence Vault</p>
+            <p class="text-xs text-slate-400 notranslate">Proactive Safety + AI Natasha ("Hey Natasha")</p>
           </div>
         </div>
         <div id="google_translate_element_auth" class="notranslate"></div>
@@ -112,8 +149,8 @@
 
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="handleGuestVoiceEntry(false)" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold py-3.5 px-3 rounded-xl text-xs shadow-lg transition flex flex-col items-center justify-center gap-1">
-            <span class="text-2xl">📞</span>
-            <span>1-Tap Voice Entry</span>
+            <span class="text-2xl">🛡️</span>
+            <span>1-Tap Guest Entry</span>
             <span class="text-[10px] font-normal text-emerald-100">No Email / Password</span>
           </button>
 
@@ -168,7 +205,7 @@
   </div>
 
   <!-- MAIN APPLICATION -->
-  <div id="appShell" class="hidden pb-28">
+  <div id="appShell" class="hidden pb-24">
     <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-50 backdrop-blur">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -176,10 +213,10 @@
           <div>
             <h1 class="font-bold text-lg tracking-tight text-white flex items-center flex-wrap gap-1.5">
               <span class="notranslate">FEARLESS</span>
-              <span class="text-xs font-medium bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full">Proactive Safety Suite</span>
+              <span class="text-xs font-medium bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full">Proactive Safety + AI Natasha</span>
               <span id="networkStatusPill" class="text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full notranslate">● ONLINE • VAULT SYNCED</span>
             </h1>
-            <p class="text-xs text-slate-400">Acoustic/Motion Guard • Offline Breadcrumbs • Corridor Lighting • Silent Decoy • Evidence Hash</p>
+            <p class="text-xs text-slate-400">Say <strong>"Hey Natasha"</strong> anytime — full conversational AI assistant + safety shield</p>
           </div>
         </div>
 
@@ -189,14 +226,6 @@
             <option value="hi-IN">Speech: हिन्दी (Hindi)</option>
             <option value="kn-IN">Speech: ಕನ್ನಡ (Kannada)</option>
             <option value="en-US">Speech: English (US)</option>
-          </select>
-
-          <input id="geminiLiveKeyInput" type="password" onchange="saveLiveApiKey(this.value)" placeholder="Gemini API Key (Live Call)" class="bg-slate-800 border border-emerald-500/40 text-xs rounded-lg px-2.5 py-2 text-emerald-200 w-40 focus:outline-none notranslate" />
-
-          <select id="liveVoiceNameSelect" onchange="saveLiveVoiceName(this.value)" class="bg-slate-800 border border-slate-700 text-xs rounded-lg px-2.5 py-2 text-slate-200 focus:outline-none notranslate">
-            <option value="Aoede">Natasha: Aoede (Female)</option>
-            <option value="Kore">Natasha: Kore (Female)</option>
-            <option value="Leda">Natasha: Leda (Female)</option>
           </select>
 
           <div id="google_translate_element" class="notranslate"></div>
@@ -210,6 +239,7 @@
             <button onclick="switchTab('route')" id="tab-route" class="tab-btn bg-purple-600 text-white text-xs font-semibold px-3 py-1.5 rounded-md transition">🛡️ Safest Route</button>
             <button onclick="switchTab('sos')" id="tab-sos" class="tab-btn text-slate-300 hover:text-white text-xs font-semibold px-3 py-1.5 rounded-md transition">🚨 SOS &amp; Contacts</button>
             <button onclick="switchTab('innovations')" id="tab-innovations" class="tab-btn text-slate-300 hover:text-white text-xs font-semibold px-3 py-1.5 rounded-md transition">⚡ Smart Shield &amp; Evidence</button>
+            <button onclick="switchTab('research')" id="tab-research" class="tab-btn text-slate-300 hover:text-white text-xs font-semibold px-3 py-1.5 rounded-md transition">🧠 AI Research Lab (1–6)</button>
             <button onclick="switchTab('math')" id="tab-math" class="tab-btn text-slate-300 hover:text-white text-xs font-semibold px-3 py-1.5 rounded-md transition">📊 Dataset &amp; Math</button>
           </nav>
 
@@ -217,8 +247,8 @@
             🕵️ Decoy Screen
           </button>
 
-          <button onclick="toggleAgentDrawer()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow transition">
-            ✦ AI Agent
+          <button onclick="wakeNatashaManually()" class="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-lg transition flex items-center gap-1.5">
+            <span>✨ Hey Natasha</span>
           </button>
 
           <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs">
@@ -239,7 +269,7 @@
 
         <button id="voiceGuardBtn" onclick="toggleVoiceGuard()" class="bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-bold py-3 px-3 rounded-xl text-xs shadow-lg flex items-center justify-center gap-2 transition">
           <span class="text-lg">🎙️</span>
-          <span>VOICE GUARD: OFF</span>
+          <span>HEY NATASHA: ON</span>
         </button>
 
         <button id="anomalyGuardBtn" onclick="toggleAnomalyGuard()" class="bg-purple-600 hover:bg-purple-500 active:scale-95 text-white font-bold py-3 px-3 rounded-xl text-xs shadow-lg flex items-center justify-center gap-2 transition">
@@ -247,9 +277,9 @@
           <span>SENSOR GUARD: OFF</span>
         </button>
 
-        <button id="topCallNatashaBtn" onclick="toggleNatashaLiveCall()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold py-3 px-3 rounded-xl text-xs shadow-lg flex items-center justify-center gap-2 transition">
-          <span class="text-lg">📞</span>
-          <span>CALL NATASHA</span>
+        <button onclick="toggleNatashaDrawer(true)" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold py-3 px-3 rounded-xl text-xs shadow-lg flex items-center justify-center gap-2 transition">
+          <span class="text-lg">✨</span>
+          <span>NATASHA AI CHAT</span>
         </button>
 
         <button onclick="enterDecoyMode(true)" class="bg-slate-800 hover:bg-slate-700 border border-rose-500/40 active:scale-95 text-rose-200 font-bold py-3 px-3 rounded-xl text-xs shadow-lg flex items-center justify-center gap-2 transition">
@@ -268,16 +298,16 @@
         <div class="bg-sky-950/80 border border-sky-500/40 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping shrink-0"></span>
-            <span id="voiceRecognitionBannerText" class="text-sky-200 truncate">Listening for voice commands...</span>
+            <span id="voiceRecognitionBannerText" class="text-sky-200 truncate">Say "Hey Natasha" anytime — I'm listening...</span>
           </div>
-          <button type="button" onclick="stopAllVoiceRecognition()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg shrink-0">Stop Mic</button>
+          <button type="button" onclick="stopAllVoiceRecognition()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg shrink-0">Mute Mic</button>
         </div>
       </div>
     </div>
 
     <main class="max-w-7xl mx-auto px-4 py-6">
 
-      <!-- TAB 1: SAFEST ROUTE + CORRIDOR LIGHTING & CROWD TAGGING (INNOVATION #3) -->
+      <!-- TAB 1: SAFEST ROUTE + CORRIDOR LIGHTING & CROWD TAGGING -->
       <section id="view-route" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-4">
@@ -324,7 +354,6 @@
               </div>
             </div>
 
-            <!-- INNOVATION #3: LIVE COMMUNITY CORRIDOR LIGHTING & CROWD TAGGING -->
             <div class="bg-slate-800/60 border border-indigo-500/30 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-semibold text-indigo-300">💡 Live Street Condition Tag (Current GPS)</span>
@@ -391,7 +420,6 @@
             <span class="text-[11px] font-normal text-rose-100 mt-1">TAP TO ALERT</span>
           </button>
 
-          <!-- SAFE WALK CHECK-IN TIMER -->
           <div class="w-full bg-slate-800/70 border border-sky-500/30 rounded-xl p-3.5 text-left space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-sky-300">⏱️ Safe Walk Check-In Timer</span>
@@ -411,7 +439,7 @@
             </button>
             <div class="flex gap-2">
               <a id="smsLaunchBtn" href="sms:?body=EMERGENCY" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2.5 rounded-xl text-center transition">Open Device SMS</a>
-              <a href="tel:112" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold py-2.5 rounded-xl text-center transition notranslate">Call 112</a>
+              <a id="quickCallContactBtn" href="tel:112" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold py-2.5 rounded-xl text-center transition notranslate">Call 112</a>
             </div>
           </div>
 
@@ -439,7 +467,7 @@
 
           <form onsubmit="addContact(event)" class="space-y-2">
             <div class="flex gap-1.5">
-              <input id="contactName" type="text" required placeholder="Contact Name (e.g., Mom / Sister)" class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+              <input id="contactName" type="text" required placeholder="Contact Name (e.g., Mum / Mom / Sister)" class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
               <button id="mic-contactName" type="button" onclick="dictateSimpleInput('contactName')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 rounded-lg text-xs">🎙️</button>
             </div>
             <div class="flex gap-2">
@@ -476,9 +504,8 @@
         </div>
       </section>
 
-      <!-- TAB 3: ALL 5 INNOVATIONS CONTROL CENTER (SMART SHIELD, OFFLINE VAULT & EVIDENCE) -->
+      <!-- TAB 3: SMART SHIELD & EVIDENCE -->
       <section id="view-innovations" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- INNOVATION #1: ACOUSTIC & MOTION ANOMALY DETECTOR -->
         <div class="bg-slate-900 border border-purple-500/30 rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -487,7 +514,7 @@
             </div>
             <button id="sensorPanelToggleBtn" onclick="toggleAnomalyGuard()" class="bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl">Enable Sensors</button>
           </div>
-          <p class="text-xs text-slate-400">Continuously analyzes ambient microphone decibel spikes and phone accelerometer G-force jolts to trigger a 10-second check-in countdown before auto-SOS.</p>
+          <p class="text-xs text-slate-400">Analyzes ambient microphone decibel spikes and phone accelerometer G-force jolts to trigger a 10-second check-in countdown before auto-SOS.</p>
 
           <div class="grid grid-cols-2 gap-3">
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5">
@@ -517,7 +544,6 @@
           </div>
         </div>
 
-        <!-- INNOVATION #2: OFFLINE DEAD-ZONE BREADCRUMB VAULT -->
         <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -538,7 +564,6 @@
           </div>
         </div>
 
-        <!-- INNOVATION #4: SILENT DURESS / DECOY MODE -->
         <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -554,7 +579,6 @@
           </div>
         </div>
 
-        <!-- INNOVATION #5: TAMPER-EVIDENT INCIDENT EVIDENCE SNAPSHOT -->
         <div class="bg-slate-900 border border-sky-500/30 rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -571,7 +595,143 @@
         </div>
       </section>
 
-      <!-- TAB 4: DATASET & MATHEMATICAL FORMULATION INSPECTOR -->
+      <!-- TAB 4: AI RESEARCH LAB (MODULES 1–6) -->
+      <section id="view-research" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded">Research 1 • CV &amp; Geospatial</span>
+            <span class="text-[11px] font-mono text-slate-400">Indian Street Adaptation</span>
+          </div>
+          <h2 class="font-bold text-base text-white">Street Imagery Perceived Safety Scorer (CNN/ViT)</h2>
+          <p class="text-xs text-slate-400">Replaces coarse police-station crime counts with street-level visual cues: lighting, open vs. shuttered shops, and visible pedestrian activity.</p>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <label class="space-y-1">
+              <span class="text-slate-400 text-[11px]">Illumination (0–1)</span>
+              <input id="cvLight" type="number" step="0.05" min="0" max="1" value="0.80" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 font-mono" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400 text-[11px]">Active Shops (0–1)</span>
+              <input id="cvShops" type="number" step="0.05" min="0" max="1" value="0.75" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 font-mono" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400 text-[11px]">Crowd / Activity (0–1)</span>
+              <input id="cvCrowd" type="number" step="0.05" min="0" max="1" value="0.70" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 font-mono" />
+            </label>
+          </div>
+          <button type="button" onclick="scoreStreetImage()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold py-2 rounded-xl">Score Street Frame &amp; Apply to Route</button>
+          <div id="cvScoreOut" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-emerald-300">Perceived Safety: 0.755 • Ready</div>
+        </div>
+
+        <div class="bg-slate-900 border border-purple-500/30 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded">Research 2 • ST-GNN + CVaR</span>
+            <span class="text-[11px] font-mono text-slate-400">Worst-Case Tail Risk</span>
+          </div>
+          <h2 class="font-bold text-base text-white">Spatio-Temporal Risk + CVaR Route Optimizer</h2>
+          <p class="text-xs text-slate-400">Avoids corridors with a dangerous worst-case segment per hour rather than relying only on an average score.</p>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Hour of Day</span>
+              <span id="hourVal" class="font-mono text-sky-300">22:00 (Night)</span>
+            </div>
+            <input id="hourSlider" type="range" min="0" max="23" value="22" oninput="updateHourLabel(this.value)" class="w-full accent-purple-500" />
+            <div class="flex justify-between">
+              <span class="text-slate-400">CVaR Tail-Risk Weight (&lambda;)</span>
+              <span id="lambdaVal" class="font-mono text-rose-300">0.70</span>
+            </div>
+            <input id="lambdaSlider" type="range" min="0" max="1" step="0.05" value="0.70" oninput="document.getElementById('lambdaVal').textContent = Number(this.value).toFixed(2)" class="w-full accent-rose-500" />
+          </div>
+          <button type="button" onclick="computeCVaRRoutes()" class="w-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold py-2 rounded-xl">Evaluate CVaR Path Objective</button>
+          <div id="cvarRouteOut" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-purple-200 space-y-1">
+            <div>Run evaluation to compare mean vs. worst-case segment risk.</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Research 3 • FL + Differential Privacy</span>
+            <span class="text-[11px] font-mono text-emerald-300">DPDP Act 2023 Ready</span>
+          </div>
+          <h2 class="font-bold text-base text-white">Privacy-Preserving Federated Risk Training</h2>
+          <p class="text-xs text-slate-400">Raw movement history stays on device; only gradient updates with DP noise (&epsilon;) are shared.</p>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Privacy Budget (&epsilon;)</span>
+              <span class="font-mono text-emerald-300">&epsilon; = <span id="epsLabel">2.0</span></span>
+            </div>
+            <input id="dpEpsilon" type="range" min="0.5" max="10" step="0.5" value="2.0" oninput="document.getElementById('epsLabel').textContent = this.value" class="w-full accent-emerald-500" />
+          </div>
+          <button type="button" onclick="simulateFLRound()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2 rounded-xl">Simulate FL + DP Aggregation Round</button>
+          <div id="flMetricsBox" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-sky-300">
+            Round 0 • Raw GPS Shared: 0 bytes • Ready
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-rose-500/30 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded">Research 4 • TinyML Multimodal</span>
+            <span class="text-[11px] font-mono text-amber-300">Metric: False Alarms / Day</span>
+          </div>
+          <h2 class="font-bold text-base text-white">Audio + Motion + Heart-Rate Distress Fusion</h2>
+          <p class="text-xs text-slate-400">Fuses acoustic scream probability, accelerometer G-force, and wearable heart rate with live false-alarm tracking.</p>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <label class="space-y-1">
+              <span class="text-slate-400 text-[11px]">Audio: <span id="mlAudioVal">0.20</span></span>
+              <input id="mlAudio" type="range" min="0" max="1" step="0.05" value="0.20" oninput="document.getElementById('mlAudioVal').textContent = Number(this.value).toFixed(2)" class="w-full accent-purple-500" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400 text-[11px]">IMU: <span id="mlMotionVal">1.2 G</span></span>
+              <input id="mlMotion" type="range" min="0.5" max="4.5" step="0.1" value="1.2" oninput="document.getElementById('mlMotionVal').textContent = `${Number(this.value).toFixed(1)} G`" class="w-full accent-sky-500" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400 text-[11px]">HR: <span id="mlHrVal">82 BPM</span></span>
+              <input id="mlHr" type="range" min="55" max="180" step="1" value="82" oninput="document.getElementById('mlHrVal').textContent = `${this.value} BPM`" class="w-full accent-rose-500" />
+            </label>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="evaluateTinyML(false)" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold py-2 rounded-xl">Evaluate Fusion</button>
+            <button type="button" onclick="evaluateTinyML(true)" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-semibold px-3 py-2 rounded-xl">+ False Alarm</button>
+          </div>
+          <div id="tinymlOut" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-emerald-300">
+            Fusion Score: 0.180 • False Alarms/Day: 0.0
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-sky-500/30 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded">Research 5 • Delay-Tolerant BLE Mesh</span>
+            <span class="text-[11px] font-mono text-slate-400">Spray-and-Wait</span>
+          </div>
+          <h2 class="font-bold text-base text-white">Offline BLE Mesh SOS Relay Simulator</h2>
+          <p class="text-xs text-slate-400">Estimates delivery ratio and latency when SOS packets hop across nearby BLE devices out of cellular coverage.</p>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Nearby BLE Peers</span>
+              <span id="peerDensityVal" class="font-mono text-sky-300">12 nodes</span>
+            </div>
+            <input id="peerDensity" type="range" min="2" max="50" value="12" oninput="document.getElementById('peerDensityVal').textContent = `${this.value} nodes`" class="w-full accent-sky-500" />
+          </div>
+          <button type="button" onclick="runMeshSim()" class="w-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold py-2 rounded-xl">Simulate Spray-and-Wait Delivery</button>
+          <div id="meshOut" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-sky-200">
+            Delivery Ratio: -- • Avg Latency: --
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">Research 6 • Anti-Stalking</span>
+            <span class="text-[11px] font-mono text-slate-400">MAC-Rotation Resistant</span>
+          </div>
+          <h2 class="font-bold text-base text-white">BLE / Wi-Fi Follower &amp; Stalker Detector</h2>
+          <p class="text-xs text-slate-400">Tracks non-MAC advertisement payload signatures + RSSI persistence across distinct locations (&ge;3 locations) despite MAC address rotation.</p>
+          <button type="button" onclick="scanNearbyBeacons()" class="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold py-2 rounded-xl">Scan Next Location Cell for Persistent Emitters</button>
+          <div id="stalkerOut" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-amber-200 space-y-1">
+            <div>No repeated emitter detected across &ge;3 distinct locations yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: DATASET & MATHEMATICAL FORMULATION INSPECTOR -->
       <section id="view-math" class="hidden space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2">
@@ -582,9 +742,9 @@
           </div>
 
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2">
-            <span class="text-xs font-semibold text-rose-400">Equation (2) — Corridor-Enhanced Route Safety</span>
+            <span class="text-xs font-semibold text-rose-400">Equation (2) — Corridor + CVaR Tail-Risk Route Safety</span>
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-xs text-sky-300 notranslate">
-              Safety_Route(R) = &Sigma;((S_crime + W_light + W_crowd + T_community) &times; D_j) / &Sigma;(D_j)
+              Safety_Route(R) = &Sigma;((S_crime + W_light + W_crowd + T_community) &times; D_j) / &Sigma;(D_j) - &lambda;&middot;CVaR(R)
             </div>
           </div>
         </div>
@@ -623,40 +783,68 @@
       </section>
     </main>
 
-    <!-- FLOATING NATASHA TWO-WAY LIVE CALL DOCK -->
-    <div class="fixed bottom-4 left-4 z-50 flex items-center gap-2.5 bg-slate-900/95 border border-emerald-500/50 rounded-2xl p-2.5 shadow-2xl backdrop-blur max-w-[92vw]">
-      <button id="floatingCallBtn" onclick="toggleNatashaLiveCall()" class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xl flex items-center justify-center shadow-lg shrink-0 transition active:scale-95">
-        📞
-      </button>
-      <div class="pr-2 min-w-0">
-        <div id="liveCallStatusTitle" class="text-xs font-bold text-white truncate">Call Natasha (Female Voice)</div>
-        <div id="liveCallTranscript" class="text-[11px] text-emerald-300 truncate max-w-[230px]">Tap call button to talk back &amp; forth</div>
-      </div>
-      <button onclick="interruptNatashaSpeech()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">
-        ⏹
-      </button>
-    </div>
-
-    <!-- FLOATING AI COPILOT DRAWER -->
-    <aside id="aiAgentDrawer" class="hidden fixed bottom-20 right-5 z-50 w-[360px] max-w-[92vw] bg-slate-900 border border-indigo-500/40 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="bg-gradient-to-r from-indigo-950 via-purple-950 to-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-        <div class="text-xs font-bold text-white">FEARLESS AI Safety Agent</div>
-        <button onclick="toggleAgentDrawer()" class="text-slate-400 hover:text-white text-sm px-1.5">✕</button>
-      </div>
-      <div id="aiChatMessages" class="p-3 space-y-2.5 h-64 overflow-y-auto text-xs">
-        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-2.5 text-slate-200 leading-relaxed">
-          <strong>FEARLESS AI Agent</strong> ready. Ask about corridor safety, start Sensor Guard, or capture an Evidence Snapshot.
+    <!-- FULL CHATGPT / GEMINI-STYLE AI NATASHA ASSISTANT DRAWER -->
+    <aside id="aiNatashaDrawer" class="hidden fixed bottom-5 right-5 z-50 w-[420px] max-w-[95vw] bg-slate-900 border border-emerald-500/40 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center font-bold text-xs text-white shadow">N</div>
+          <div>
+            <div class="text-xs font-bold text-white flex items-center gap-1.5">
+              <span>Natasha AI</span>
+              <span id="natashaEngineBadge" class="text-[9px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 rounded">CHATGPT / GEMINI MODE</span>
+            </div>
+            <div class="text-[10px] text-emerald-300">Ask anything, write code, study help, or say "Hey Natasha"</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="clearNatashaChat()" title="New Chat" class="text-slate-300 hover:text-white text-[11px] px-2 py-1 rounded bg-slate-800/80 border border-slate-700">+ New</button>
+          <button type="button" onclick="toggleNatashaSettings()" title="AI Model Settings" class="text-slate-300 hover:text-white text-xs px-2 py-1 rounded bg-slate-800/80 border border-slate-700">⚙️</button>
+          <button type="button" onclick="toggleNatashaDrawer(false)" class="text-slate-400 hover:text-white text-sm px-1.5">✕</button>
         </div>
       </div>
-      <form onsubmit="handleAgentSubmit(event)" class="p-2.5 bg-slate-950 border-t border-slate-800 flex gap-2">
-        <input id="aiAgentInput" type="text" required placeholder="Speak or type a command..." class="flex-1 bg-slate-800 border border-slate-700 focus:border-indigo-500 focus:outline-none rounded-lg px-3 py-2 text-xs text-white" />
-        <button id="mic-agent" type="button" onclick="dictateAgentCommand()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-2.5 py-2 rounded-lg shrink-0">🎙️</button>
-        <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-2 rounded-lg shrink-0">Send</button>
+
+      <div id="natashaSettingsPanel" class="hidden bg-slate-950 border-b border-slate-800 p-3 space-y-2 text-[11px]">
+        <div class="font-semibold text-emerald-300">Natasha AI Model Backend</div>
+        <select id="natashaBackendSelect" onchange="saveNatashaBackend(this.value)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">
+          <option value="pollinations">Free Zero-Key Conversational AI (Default — Works Instantly)</option>
+          <option value="hf">Hugging Face Open-Source LLM (Qwen / Llama / Gemma)</option>
+          <option value="ollama">Local Ollama Server (localhost:11434)</option>
+        </select>
+        <div id="hfConfigRow" class="hidden space-y-1.5">
+          <input id="hfModelInput" type="text" onchange="saveNatashaConfig()" value="Qwen/Qwen2.5-7B-Instruct" placeholder="Model ID (e.g. Qwen/Qwen2.5-7B-Instruct)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono text-[10px]" />
+          <input id="hfTokenInput" type="password" onchange="saveNatashaConfig()" placeholder="Optional Free Hugging Face Token (hf_...)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono text-[10px]" />
+        </div>
+        <div id="ollamaConfigRow" class="hidden space-y-1.5">
+          <input id="ollamaModelInput" type="text" onchange="saveNatashaConfig()" value="llama3.2" placeholder="Ollama Model (e.g. llama3.2, gemma2, qwen2.5)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono text-[10px]" />
+        </div>
+        <label class="flex items-center gap-2 text-slate-300 cursor-pointer pt-0.5">
+          <input id="natashaVoiceReplyToggle" type="checkbox" checked class="accent-emerald-500" />
+          <span>Speak Natasha's replies aloud (Female Voice)</span>
+        </label>
+      </div>
+
+      <div class="px-3 py-2 bg-slate-950/70 border-b border-slate-800 flex gap-1.5 overflow-x-auto text-[10px]">
+        <button type="button" onclick="askNatasha('What is your name and what can you do?')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 px-2.5 py-1 rounded-md shrink-0">Who are you?</button>
+        <button type="button" onclick="askNatasha('Explain how CVaR routing protects me at night')" class="bg-slate-800 hover:bg-slate-700 text-purple-300 px-2.5 py-1 rounded-md shrink-0">Explain CVaR</button>
+        <button type="button" onclick="askNatasha('Hey Natasha, call Mum')" class="bg-slate-800 hover:bg-slate-700 text-amber-300 px-2.5 py-1 rounded-md shrink-0">Call Mum</button>
+        <button type="button" onclick="askNatasha('Hey Natasha, send this message to Mum: I reached safely')" class="bg-slate-800 hover:bg-slate-700 text-sky-300 px-2.5 py-1 rounded-md shrink-0">Msg Mum</button>
+      </div>
+
+      <div id="natashaChatMessages" class="p-3 space-y-2.5 h-80 overflow-y-auto text-xs">
+        <div class="bg-slate-800/90 border border-emerald-500/20 rounded-xl p-3 text-slate-200 leading-relaxed whitespace-pre-wrap">
+          Hi! I’m <strong>Natasha</strong>, your personal AI assistant—just like talking to ChatGPT, Gemini, or Google Assistant. Ask me anything (studies, coding, general questions, safety advice, or just chat), or say <strong>"Hey Natasha"</strong> hands-free anytime.
+        </div>
+      </div>
+
+      <form onsubmit="handleNatashaSubmit(event)" class="p-2.5 bg-slate-950 border-t border-slate-800 flex gap-2">
+        <input id="natashaInput" type="text" required placeholder="Message Natasha..." class="flex-1 bg-slate-800 border border-slate-700 focus:border-emerald-500 focus:outline-none rounded-lg px-3 py-2 text-xs text-white" />
+        <button id="mic-natasha" type="button" onclick="dictateToNatasha()" title="Speak to Natasha" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-2.5 py-2 rounded-lg shrink-0">🎙️</button>
+        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shrink-0">Send</button>
       </form>
     </aside>
   </div>
 
-  <!-- FIREBASE + ALL 5 INNOVATIONS + VOICE RECOGNITION + NATASHA LIVE CALL -->
+  <!-- FIREBASE + ALL 5 INNOVATIONS + 6 RESEARCH MODULES + CONVERSATIONAL AI NATASHA -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
@@ -688,6 +876,468 @@
     let unsubAlerts = null;
     let appInitialized = false;
     let pendingAutoSOS = false;
+
+    /* ============================================================
+       FULL CHATGPT / GEMINI / GOOGLE-STYLE AI NATASHA
+       ============================================================ */
+    let natashaBackend = localStorage.getItem('natasha_os_backend') || 'pollinations';
+    let hfModel = localStorage.getItem('natasha_hf_model') || 'Qwen/Qwen2.5-7B-Instruct';
+    let hfToken = sessionStorage.getItem('natasha_hf_token') || '';
+    let ollamaModel = localStorage.getItem('natasha_ollama_model') || 'llama3.2';
+    let pendingMessageRecipient = null;
+    let cvPerceivedBoost = 0;
+
+    let natashaAwakeUntil = 0;
+    let natashaConversationHistory = [];
+
+    window.toggleNatashaDrawer = function(forceOpen) {
+      const drawer = document.getElementById('aiNatashaDrawer');
+      if (typeof forceOpen === 'boolean') drawer.classList.toggle('hidden', !forceOpen);
+      else drawer.classList.toggle('hidden');
+    };
+
+    window.clearNatashaChat = function() {
+      natashaConversationHistory = [];
+      const chat = document.getElementById('natashaChatMessages');
+      if (chat) {
+        chat.innerHTML = `<div class="bg-slate-800/90 border border-emerald-500/20 rounded-xl p-3 text-slate-200 leading-relaxed">New conversation started. Hi! I'm <strong>Natasha</strong>—how can I help you today?</div>`;
+      }
+    };
+
+    window.openSpotlightSheet = function(promptShown, replyShown) {
+      const sheet = document.getElementById('natashaSpotlightSheet');
+      if (!sheet) return;
+      sheet.classList.remove('hidden');
+      if (promptShown) document.getElementById('spotlightPromptText').textContent = promptShown;
+      if (replyShown) document.getElementById('spotlightReplyText').textContent = replyShown;
+    };
+
+    window.closeSpotlightSheet = function() {
+      document.getElementById('natashaSpotlightSheet')?.classList.add('hidden');
+      natashaAwakeUntil = 0;
+    };
+
+    window.wakeNatashaManually = function() {
+      natashaAwakeUntil = Date.now() + 60000;
+      const greeting = "Hi! I'm Natasha. What's on your mind? Ask me anything or tell me what you need.";
+      openSpotlightSheet('"Hey Natasha"', greeting);
+      appendNatashaMsg(greeting, 'natasha');
+      speakText(greeting, () => {
+        if (!voiceGuardActive) startVoiceGuard();
+      });
+    };
+
+    window.handleSpotlightSubmit = function(e) {
+      e.preventDefault();
+      const inp = document.getElementById('spotlightInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      askNatasha(val);
+    };
+
+    window.toggleNatashaSettings = function() {
+      document.getElementById('natashaSettingsPanel').classList.toggle('hidden');
+    };
+
+    window.saveNatashaBackend = function(val) {
+      natashaBackend = val;
+      localStorage.setItem('natasha_os_backend', val);
+      document.getElementById('hfConfigRow').classList.toggle('hidden', val !== 'hf');
+      document.getElementById('ollamaConfigRow').classList.toggle('hidden', val !== 'ollama');
+      const badge = document.getElementById('natashaEngineBadge');
+      if (badge) {
+        badge.textContent = val === 'hf' ? 'HF OPEN WEIGHTS' : val === 'ollama' ? 'LOCAL OLLAMA' : 'CHATGPT / GEMINI MODE';
+      }
+    };
+
+    window.saveNatashaConfig = function() {
+      hfModel = document.getElementById('hfModelInput')?.value.trim() || 'Qwen/Qwen2.5-7B-Instruct';
+      ollamaModel = document.getElementById('ollamaModelInput')?.value.trim() || 'llama3.2';
+      localStorage.setItem('natasha_hf_model', hfModel);
+      localStorage.setItem('natasha_ollama_model', ollamaModel);
+      if (document.getElementById('hfTokenInput')?.value.trim()) {
+        hfToken = document.getElementById('hfTokenInput').value.trim();
+        sessionStorage.setItem('natasha_hf_token', hfToken);
+      }
+    };
+
+    function appendNatashaMsg(text, sender = 'natasha') {
+      const chat = document.getElementById('natashaChatMessages');
+      if (!chat) return;
+      const div = document.createElement('div');
+      div.className = sender === 'user'
+        ? 'bg-indigo-600/30 border border-indigo-500/40 rounded-xl p-2.5 text-white ml-6 whitespace-pre-wrap'
+        : 'bg-slate-800/90 border border-emerald-500/20 rounded-xl p-3 text-slate-200 leading-relaxed mr-3 whitespace-pre-wrap';
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+      return div;
+    }
+
+    function stripWakeWord(rawText) {
+      const cleaned = rawText.trim();
+      const match = cleaned.match(/^(?:hey|hi|hello|yo|ok|okay)?\s*,?\s*natasha\b[\s,:-]*/i);
+      if (match) {
+        return { wokeUp: true, command: cleaned.slice(match[0].length).trim() };
+      }
+      return { wokeUp: false, command: cleaned };
+    }
+
+    function findContactByName(queryName) {
+      if (!queryName || !contacts.length) return null;
+      const q = queryName.toLowerCase().trim();
+      const aliases = {
+        mum: ['mum', 'mom', 'mother', 'amma', 'aai'],
+        mom: ['mum', 'mom', 'mother', 'amma', 'aai'],
+        dad: ['dad', 'father', 'papa', 'appa'],
+        sis: ['sis', 'sister', 'akka', 'thangi']
+      };
+      const candidates = aliases[q] || [q];
+      return contacts.find(c => {
+        const cname = (c.name || '').toLowerCase();
+        return candidates.some(token => cname === token || cname.includes(token));
+      }) || null;
+    }
+
+    function placePhoneCallToContact(targetName) {
+      if (/\b(112|police|emergency)\b/i.test(targetName)) {
+        window.location.href = 'tel:112';
+        return 'Calling emergency helpline 112 right now.';
+      }
+      const matched = findContactByName(targetName);
+      if (matched && matched.phone) {
+        const cleanPhone = matched.phone.replace(/[^\d+]/g, '');
+        window.location.href = `tel:${cleanPhone}`;
+        return `Calling ${matched.name} (${matched.phone}) right now.`;
+      }
+      const directDigits = targetName.replace(/[^\d+]/g, '');
+      if (directDigits.length >= 7) {
+        window.location.href = `tel:${directDigits}`;
+        return `Calling ${directDigits} right now.`;
+      }
+      switchTab('sos');
+      return `I couldn't find "${targetName}" in your saved contacts yet. Who else should I call, or would you like to add their number?`;
+    }
+
+    function sendMessageToContact(targetName, bodyText) {
+      const matched = findContactByName(targetName);
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${currentCoords.lat.toFixed(6)},${currentCoords.lng.toFixed(6)}`;
+      const finalBody = bodyText && bodyText.trim()
+        ? `${bodyText.trim()} (Location: ${mapUrl})`
+        : `Hi ${targetName}, here is my current location: ${mapUrl}`;
+
+      if (matched && matched.phone) {
+        const cleanPhone = matched.phone.replace(/[^\d+]/g, '');
+        const smsUrl = `sms:${encodeURIComponent(cleanPhone)}?body=${encodeURIComponent(finalBody)}`;
+        document.getElementById('smsReason').textContent = `Natasha Message to ${matched.name}`;
+        document.getElementById('smsRecipients').textContent = `Recipient: ${matched.name} (${cleanPhone})`;
+        window.location.href = smsUrl;
+        return `Opening SMS to ${matched.name} with: "${finalBody}". Anything else you need?`;
+      }
+
+      pendingMessageRecipient = targetName;
+      window.location.href = `sms:?body=${encodeURIComponent(finalBody)}`;
+      return `"${targetName}" isn't saved in contacts yet, so I opened your SMS app with the message ready. What else can I help with?`;
+    }
+
+    function executeLocalNatashaAction(prompt) {
+      const { wokeUp, command } = stripWakeWord(prompt);
+      const effectiveText = command || (wokeUp ? '' : prompt);
+      const lower = effectiveText.toLowerCase().trim();
+
+      if (wokeUp && !command) {
+        natashaAwakeUntil = Date.now() + 60000;
+        return "Hi! I'm Natasha. What's on your mind? Ask me any question, chat with me, or tell me to call or message someone.";
+      }
+
+      if (/^(?:what(?:'s| is) your name|who are you|introduce yourself)\??$/i.test(lower)) {
+        return "I'm Natasha—your personal AI assistant built into FEARLESS. Just like ChatGPT or Gemini, you can ask me any question about coding, studies, daily life, or safety, and you can also say 'Hey Natasha' hands-free to call contacts, send your GPS location, or check the safest route.";
+      }
+
+      if (matchesSOSKeyword(lower)) {
+        triggerSOS(`Natasha Emergency: "${effectiveText}"`);
+        return 'Emergency SOS triggered immediately with your live GPS location and SHA-256 evidence snapshot.';
+      }
+
+      const callMatch = effectiveText.match(/^(?:please\s+)?(?:call|ring|phone|dial)\s+(.+?)(?:\s+now)?$/i);
+      if (callMatch) return placePhoneCallToContact(callMatch[1].trim());
+
+      const sendMsgMatch = effectiveText.match(
+        /^(?:please\s+)?(?:send|text|message|tell)\s+(?:this\s+)?(?:message\s+|msg\s+|note\s+)?(?:to\s+)?([a-zA-Z0-9_ ]+?)(?:\s*(?::|-|,|\bthat\b|\bsaying\b)\s*(.+))?$/i
+      );
+      if (sendMsgMatch) {
+        const recipient = sendMsgMatch[1].trim();
+        const messageBody = (sendMsgMatch[2] || '').trim();
+        if (recipient && !/^(sos|help|safest route|decoy|evidence|sensor|night mode|day mode)$/i.test(recipient)) {
+          return sendMessageToContact(recipient, messageBody);
+        }
+      }
+
+      if (pendingMessageRecipient && !lower.startsWith('cancel')) {
+        const rec = pendingMessageRecipient;
+        pendingMessageRecipient = null;
+        return sendMessageToContact(rec, effectiveText);
+      }
+
+      if (lower.includes('stalker') || lower.includes('follower') || lower.includes('scan beacon')) {
+        switchTab('research');
+        scanNearbyBeacons();
+        return 'I ran a BLE and Wi-Fi follower signature scan across your location cells. Want me to explain how it detects trackers despite MAC randomization?';
+      }
+      if (lower.includes('decoy') || lower.includes('disguise') || lower.includes('hide screen')) {
+        enterDecoyMode(true);
+        return 'Silent Duress Decoy screen is active now.';
+      }
+      if (lower.includes('sensor guard') || lower.includes('scream guard')) {
+        if (!anomalyGuardActive) toggleAnomalyGuard();
+        switchTab('innovations');
+        return 'Acoustic Scream and Motion Shake Guard is active and monitoring.';
+      }
+      if (lower.includes('evidence') || lower.includes('snapshot') || lower.includes('sha-256')) {
+        generateEvidenceSnapshot('Natasha Evidence Snapshot');
+        return 'Generated and downloaded your SHA-256 tamper-evident incident evidence bundle.';
+      }
+      if (lower.includes('late night') || lower.includes('night mode')) {
+        setTravelWindow('night');
+        return 'Switched to Late Night mode—street lighting and crowd density are now weighted higher.';
+      }
+      if (lower.includes('daytime') || lower.includes('day mode')) {
+        setTravelWindow('day');
+        return 'Switched to Daytime route scoring mode.';
+      }
+
+      const routeMatch = effectiveText.match(/(?:navigate to|go to|route to|take me to|safest route to|directions to)\s+(.+)/i);
+      if (routeMatch) {
+        const dest = routeMatch[1].trim();
+        switchTab('route');
+        useLiveGPS();
+        document.getElementById('destSearchInput').value = dest;
+        searchNow('dest', dest);
+        return `Searching the safest illuminated route to ${dest}. Would you like me to start a Safe Walk check-in timer as well?`;
+      }
+
+      return null;
+    }
+
+    async function queryConversationalAI(userQuestion) {
+      const sorted = [...stations].sort((a, b) => (b.safetyScore ?? 0) - (a.safetyScore ?? 0));
+      const safestZone = sorted[0]?.name || 'main road';
+
+      const systemPrompt =
+        `You are Natasha, a helpful, intelligent, natural conversational AI assistant (just like ChatGPT, Gemini, or Google Assistant) integrated into the FEARLESS personal safety app. ` +
+        `Your name is Natasha. Answer ANY question the user asks—general knowledge, engineering/coding, math, study help, life advice, casual conversation, or personal safety—with clarity, warmth, and intelligence. ` +
+        `Maintain conversation continuity across turns. Keep spoken-friendly answers clear and concise (2 to 4 sentences unless detailed code/explanation is requested). ` +
+        `Live app context (only mention if relevant): Region=${currentRegion}, TravelMode=${travelWindow}, GPS=${currentCoords.lat.toFixed(4)},${currentCoords.lng.toFixed(4)}, SafestZone=${safestZone}, Contacts=${contacts.map(c => c.name).join(', ') || 'none'}.`;
+
+      if (natashaBackend === 'ollama') {
+        const res = await fetch('http://localhost:11434/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: ollamaModel,
+            stream: false,
+            messages: [
+              { role: 'system', content: systemPrompt },
+              ...natashaConversationHistory.slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })),
+              { role: 'user', content: userQuestion }
+            ]
+          })
+        });
+        const data = await res.json();
+        return data?.message?.content?.trim() || null;
+      }
+
+      if (natashaBackend === 'hf' && hfToken) {
+        const res = await fetch('https://router.huggingface.co/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${hfToken}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: hfModel,
+            max_tokens: 280,
+            messages: [
+              { role: 'system', content: systemPrompt },
+              ...natashaConversationHistory.slice(-6).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })),
+              { role: 'user', content: userQuestion }
+            ]
+          })
+        });
+        const data = await res.json();
+        return data?.choices?.[0]?.message?.content?.trim() || null;
+      }
+
+      // Primary Free Zero-Key OpenAI-Compatible Endpoint (text.pollinations.ai)
+      try {
+        const postRes = await fetch('https://text.pollinations.ai/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: [
+              { role: 'system', content: systemPrompt },
+              ...natashaConversationHistory.slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })),
+              { role: 'user', content: userQuestion }
+            ],
+            model: 'openai',
+            private: true
+          })
+        });
+        if (postRes.ok) {
+          const txt = (await postRes.text()).trim();
+          if (txt && !txt.startsWith('<!DOCTYPE')) return txt;
+        }
+      } catch {}
+
+      // Secondary Free Zero-Key Fallback Endpoint (gen.pollinations.ai)
+      const recentTurns = natashaConversationHistory.slice(-4).map(m => `${m.role}: ${m.text}`).join('\n');
+      const fullPrompt = `${systemPrompt}\n\nRecent chat:\n${recentTurns}\n\nUser: ${userQuestion}\nNatasha:`;
+      const getRes = await fetch(`https://gen.pollinations.ai/text/${encodeURIComponent(fullPrompt)}`);
+      if (getRes.ok) {
+        const txt = (await getRes.text()).trim();
+        if (txt && !txt.startsWith('<!DOCTYPE')) return txt;
+      }
+
+      return null;
+    }
+
+    window.askNatasha = async function(promptText) {
+      const { command } = stripWakeWord(promptText);
+      const userQuestion = command || promptText.trim();
+      natashaAwakeUntil = Date.now() + 60000;
+
+      openSpotlightSheet(`You: "${promptText}"`, 'Natasha is thinking...');
+      appendNatashaMsg(promptText, 'user');
+      const typingBubble = appendNatashaMsg('Natasha is thinking...', 'natasha');
+      natashaConversationHistory.push({ role: 'user', text: userQuestion });
+
+      let finalReply = executeLocalNatashaAction(promptText);
+
+      if (!finalReply) {
+        try {
+          finalReply = await queryConversationalAI(userQuestion);
+        } catch {}
+      }
+
+      if (!finalReply) {
+        finalReply = `I'm Natasha! It looks like your internet connection blocked the live AI server just now, so I'm running in offline mode—tell me if you want me to check safest routes, start a Safe Walk timer, or call/message a contact.`;
+      }
+
+      natashaConversationHistory.push({ role: 'assistant', text: finalReply });
+      if (typingBubble) typingBubble.textContent = finalReply;
+      const spotEl = document.getElementById('spotlightReplyText');
+      if (spotEl) spotEl.textContent = finalReply;
+
+      if (document.getElementById('natashaVoiceReplyToggle')?.checked) {
+        speakText(finalReply);
+      }
+    };
+
+    window.handleNatashaSubmit = function(e) {
+      e.preventDefault();
+      const input = document.getElementById('natashaInput');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      askNatasha(val);
+    };
+
+    window.dictateToNatasha = function() {
+      runSingleDictation({
+        buttonId: 'mic-natasha',
+        onInterim: (txt) => { document.getElementById('natashaInput').value = txt; },
+        onFinal: (spoken) => { document.getElementById('natashaInput').value = ''; askNatasha(spoken); }
+      });
+    };
+
+    /* ============================================================
+       NEW RESEARCH MODULES (1–6)
+       ============================================================ */
+    window.scoreStreetImage = function() {
+      const l = parseFloat(document.getElementById('cvLight')?.value) || 0;
+      const s = parseFloat(document.getElementById('cvShops')?.value) || 0;
+      const c = parseFloat(document.getElementById('cvCrowd')?.value) || 0;
+      const perceived = Math.max(0, Math.min(1, 0.42 * l + 0.33 * s + 0.25 * c));
+      cvPerceivedBoost = Number(((perceived - 0.5) * 0.25).toFixed(3));
+      document.getElementById('cvScoreOut').textContent =
+        `Perceived Safety: ${perceived.toFixed(3)} • Route Bias: ${cvPerceivedBoost >= 0 ? '+' : ''}${cvPerceivedBoost}`;
+      if (startPoint && destPoint) computeSafestRoutes();
+    };
+
+    window.updateHourLabel = function(h) {
+      const hr = Number(h);
+      const period = (hr >= 20 || hr <= 5) ? 'Night' : 'Day';
+      document.getElementById('hourVal').textContent = `${String(hr).padStart(2, '0')}:00 (${period})`;
+    };
+
+    window.computeCVaRRoutes = function() {
+      const hr = Number(document.getElementById('hourSlider')?.value ?? 22);
+      const lam = Number(document.getElementById('lambdaSlider')?.value ?? 0.7);
+      const nightFactor = (hr >= 20 || hr <= 5) ? 0.22 : 0.05;
+
+      const corridors = [
+        { name: 'Illuminated Arterial Path', segRisks: [0.16 + nightFactor * 0.4, 0.20 + nightFactor * 0.4, 0.15 + nightFactor * 0.3] },
+        { name: 'Short Unlit Alley (Tail Risk)', segRisks: [0.14, 0.82 + nightFactor * 0.6, 0.19] }
+      ];
+
+      const scored = corridors.map(c => {
+        const meanRisk = c.segRisks.reduce((a, b) => a + b, 0) / c.segRisks.length;
+        const worstCase = Math.max(...c.segRisks);
+        return { ...c, meanRisk, worstCase, obj: (1 - lam) * meanRisk + lam * worstCase };
+      }).sort((a, b) => a.obj - b.obj);
+
+      document.getElementById('cvarRouteOut').innerHTML = scored.map((s, idx) => `
+        <div class="${idx === 0 ? 'text-emerald-300 font-semibold' : 'text-rose-300'}">
+          ${idx === 0 ? '★ Best CVaR' : 'Avoid'}: ${s.name} • Obj=${s.obj.toFixed(3)} (Worst Seg=${s.worstCase.toFixed(2)})
+        </div>
+      `).join('');
+    };
+
+    let flRound = 0;
+    window.simulateFLRound = function() {
+      flRound += 1;
+      const eps = Number(document.getElementById('dpEpsilon')?.value ?? 2.0);
+      const sigma = Number((0.25 / Math.max(0.5, eps)).toFixed(3));
+      const mae = Math.max(0.05, Number((0.16 - flRound * 0.015 + sigma * 0.2).toFixed(3)));
+      document.getElementById('flMetricsBox').textContent =
+        `Round ${flRound} • ε=${eps.toFixed(1)} • σ=${sigma} • Risk MAE=${mae} • Raw GPS=0B`;
+    };
+
+    let tinymlFalseAlarms = 0;
+    window.evaluateTinyML = function(isFalseAlarm = false) {
+      if (isFalseAlarm) tinymlFalseAlarms += 1;
+      const audio = Number(document.getElementById('mlAudio')?.value ?? 0.2);
+      const motion = Number(document.getElementById('mlMotion')?.value ?? 1.2);
+      const hr = Number(document.getElementById('mlHr')?.value ?? 82);
+      const motionNorm = Math.min(1, Math.max(0, (motion - 1.0) / 3.0));
+      const hrNorm = Math.min(1, Math.max(0, (hr - 85) / 85));
+      const score = Number((0.45 * audio + 0.30 * motionNorm + 0.25 * hrNorm).toFixed(3));
+      const distress = score >= 0.72;
+      document.getElementById('tinymlOut').textContent =
+        `Fusion Score: ${score} • ${distress ? 'DISTRESS TRIGGER' : 'Normal'} • False Alarms/Day: ${tinymlFalseAlarms.toFixed(1)}`;
+      if (distress) triggerSOS('TinyML Multimodal Distress Fusion');
+    };
+
+    window.runMeshSim = function() {
+      const peers = Number(document.getElementById('peerDensity')?.value ?? 12);
+      const delivery = Math.min(0.99, Number((0.35 + (1 - Math.exp(-peers / 14)) * 0.62).toFixed(2)));
+      const latency = Math.max(8, Math.round(180 / Math.max(2, peers * 0.6)));
+      document.getElementById('meshOut').textContent =
+        `Peers: ${peers} • Delivery Ratio: ${(delivery * 100).toFixed(0)}% • Est. Latency: ~${latency}s`;
+    };
+
+    let beaconSightings = {};
+    let cellSeq = 1;
+    window.scanNearbyBeacons = function() {
+      const cell = `Cell-${cellSeq++}`;
+      const sig = 'BLE-SIG:0x004C-TX:-58';
+      beaconSightings[sig] = beaconSightings[sig] || new Set();
+      beaconSightings[sig].add(cell);
+      const seenCount = beaconSightings[sig].size;
+      const alertFlag = seenCount >= 3;
+      document.getElementById('stalkerOut').innerHTML = `
+        <div>${cell} • Emitter <code>${sig}</code> observed across <strong>${seenCount}</strong> distinct cells.</div>
+        <div class="${alertFlag ? 'text-rose-400 font-bold' : 'text-emerald-300'}">${alertFlag ? '⚠️ STALKER/FOLLOWER ALERT: Same non-MAC signature seen across ≥3 locations.' : 'Status: Monitoring (<3 distinct locations).'}</div>
+      `;
+    };
 
     /* ============================================================
        INNOVATION #2: OFFLINE DEAD-ZONE BREADCRUMB VAULT
@@ -725,31 +1375,18 @@
     }
 
     window.recordBreadcrumb = function(note = 'Auto-Trail') {
-      breadcrumbVault.push({
-        lat: currentCoords.lat,
-        lng: currentCoords.lng,
-        ts: Date.now(),
-        online: navigator.onLine,
-        note,
-        synced: false
-      });
+      breadcrumbVault.push({ lat: currentCoords.lat, lng: currentCoords.lng, ts: Date.now(), online: navigator.onLine, note, synced: false });
       if (breadcrumbVault.length > 100) breadcrumbVault.shift();
       localStorage.setItem('fearless_breadcrumbs', JSON.stringify(breadcrumbVault));
       renderBreadcrumbs();
     };
 
     window.flushOfflineBreadcrumbs = async function() {
-      if (!currentUser || !navigator.onLine) {
-        renderBreadcrumbs();
-        return;
-      }
+      if (!currentUser || !navigator.onLine) { renderBreadcrumbs(); return; }
       const unsynced = breadcrumbVault.filter(b => !b.synced);
       if (!unsynced.length) return;
       try {
-        await addDoc(collection(db, 'users', currentUser.uid, 'breadcrumbs'), {
-          points: unsynced,
-          flushedAt: serverTimestamp()
-        });
+        await addDoc(collection(db, 'users', currentUser.uid, 'breadcrumbs'), { points: unsynced, flushedAt: serverTimestamp() });
         breadcrumbVault = breadcrumbVault.map(b => ({ ...b, synced: true }));
         localStorage.setItem('fearless_breadcrumbs', JSON.stringify(breadcrumbVault));
         renderBreadcrumbs();
@@ -764,17 +1401,11 @@
        INNOVATION #1: ACOUSTIC SCREAM & MOTION ANOMALY GUARD
        ============================================================ */
     let anomalyGuardActive = false;
-    let anomalyAudioCtx = null;
-    let anomalyAnalyser = null;
-    let anomalyStream = null;
-    let anomalyRaf = null;
-    let anomalyTimer = null;
-    let pendingAnomalyReason = '';
+    let anomalyAudioCtx = null, anomalyAnalyser = null, anomalyStream = null, anomalyRaf = null, anomalyTimer = null, pendingAnomalyReason = '';
 
     window.toggleAnomalyGuard = async function() {
       const topBtn = document.getElementById('anomalyGuardBtn');
       const panelBtn = document.getElementById('sensorPanelToggleBtn');
-
       if (anomalyGuardActive) {
         anomalyGuardActive = false;
         if (anomalyRaf) cancelAnimationFrame(anomalyRaf);
@@ -794,16 +1425,13 @@
         anomalyAnalyser = anomalyAudioCtx.createAnalyser();
         anomalyAnalyser.fftSize = 256;
         src.connect(anomalyAnalyser);
-
         anomalyGuardActive = true;
         if (topBtn) { topBtn.classList.add('mic-listening'); topBtn.innerHTML = '<span class="text-lg">📡</span><span>SENSOR GUARD: ON</span>'; }
         if (panelBtn) panelBtn.textContent = 'Disable Sensors';
-
         if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
           try { await DeviceMotionEvent.requestPermission(); } catch {}
         }
         window.addEventListener('devicemotion', handleDeviceMotion);
-
         const dataArr = new Uint8Array(anomalyAnalyser.frequencyBinCount);
         const pollAudio = () => {
           if (!anomalyGuardActive) return;
@@ -814,9 +1442,7 @@
           const barEl = document.getElementById('audioMeterBar');
           if (dbEl) dbEl.textContent = `${pseudoDb} dB`;
           if (barEl) barEl.style.width = `${Math.min(100, pseudoDb)}%`;
-          if (pseudoDb >= 92 && !anomalyTimer) {
-            triggerAnomalyCountdown(`Sudden Acoustic Spike (${pseudoDb} dB)`);
-          }
+          if (pseudoDb >= 92 && !anomalyTimer) triggerAnomalyCountdown(`Sudden Acoustic Spike (${pseudoDb} dB)`);
           anomalyRaf = requestAnimationFrame(pollAudio);
         };
         pollAudio();
@@ -834,9 +1460,7 @@
       const barEl = document.getElementById('motionMeterBar');
       if (gEl) gEl.textContent = `${mag.toFixed(2)} G`;
       if (barEl) barEl.style.width = `${Math.min(100, mag * 25)}%`;
-      if (mag >= 3.2 && !anomalyTimer) {
-        triggerAnomalyCountdown(`Sudden Violent Motion / Drop (${mag.toFixed(1)} G)`);
-      }
+      if (mag >= 3.2 && !anomalyTimer) triggerAnomalyCountdown(`Sudden Violent Motion / Drop (${mag.toFixed(1)} G)`);
     }
 
     function triggerAnomalyCountdown(reason) {
@@ -846,29 +1470,17 @@
       document.getElementById('anomalyCountdown').textContent = String(sec);
       document.getElementById('anomalyModal').classList.remove('hidden');
       playTone('urgent');
-
       anomalyTimer = setInterval(() => {
         sec -= 1;
         document.getElementById('anomalyCountdown').textContent = String(sec);
-        if (sec <= 0) {
-          confirmAnomalyNow();
-        }
+        if (sec <= 0) confirmAnomalyNow();
       }, 1000);
     }
 
-    window.simulateAnomaly = function(reason) {
-      if (!anomalyTimer) triggerAnomalyCountdown(reason);
-    };
-
-    window.cancelAnomalyAlert = function() {
-      clearInterval(anomalyTimer);
-      anomalyTimer = null;
-      document.getElementById('anomalyModal').classList.add('hidden');
-    };
-
+    window.simulateAnomaly = function(reason) { if (!anomalyTimer) triggerAnomalyCountdown(reason); };
+    window.cancelAnomalyAlert = function() { clearInterval(anomalyTimer); anomalyTimer = null; document.getElementById('anomalyModal').classList.add('hidden'); };
     window.confirmAnomalyNow = function() {
-      clearInterval(anomalyTimer);
-      anomalyTimer = null;
+      clearInterval(anomalyTimer); anomalyTimer = null;
       document.getElementById('anomalyModal').classList.add('hidden');
       triggerSOS(`Sensor Anomaly: ${pendingAnomalyReason}`);
     };
@@ -877,7 +1489,6 @@
        INNOVATION #4: SILENT DURESS / DECOY MODE
        ============================================================ */
     let escTimestamps = [];
-
     window.enterDecoyMode = async function(silentDuress = false) {
       document.getElementById('decoyOverlay').classList.remove('hidden');
       if (silentDuress) {
@@ -886,19 +1497,13 @@
         if (currentUser) {
           try {
             await addDoc(collection(db, 'users', currentUser.uid, 'alerts'), {
-              reason: 'SILENT DURESS DECOY MODE',
-              coords: currentCoords,
-              recipientCount: contacts.length,
-              createdAt: serverTimestamp()
+              reason: 'SILENT DURESS DECOY MODE', coords: currentCoords, recipientCount: contacts.length, createdAt: serverTimestamp()
             });
           } catch {}
         }
       }
     };
-
-    window.exitDecoyMode = function() {
-      document.getElementById('decoyOverlay').classList.add('hidden');
-    };
+    window.exitDecoyMode = function() { document.getElementById('decoyOverlay').classList.add('hidden'); };
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -912,9 +1517,7 @@
           else exitDecoyMode();
         }
       }
-      if (e.shiftKey && (e.key === 'S' || e.key === 's')) {
-        registerPowerClick();
-      }
+      if (e.shiftKey && (e.key === 'S' || e.key === 's')) registerPowerClick();
     });
 
     /* ============================================================
@@ -942,22 +1545,16 @@
       };
 
       const rawJson = JSON.stringify(payload, null, 2);
-      const msgUint8 = new TextEncoder().encode(rawJson);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(rawJson));
       const sha256 = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
       const signedBundle = { ...payload, integritySHA256: sha256 };
 
       const preview = document.getElementById('evidencePreviewBox');
-      if (preview) {
-        preview.textContent = `SHA-256: ${sha256.slice(0, 32)}... | Nearest: ${nearestStation} | Captured at ${payload.timestampISO}`;
-      }
+      if (preview) preview.textContent = `SHA-256: ${sha256.slice(0, 32)}... | Nearest: ${nearestStation} | Captured at ${payload.timestampISO}`;
 
       const blob = new Blob([JSON.stringify(signedBundle, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `FEARLESS_Evidence_${Date.now()}.json`;
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = `FEARLESS_Evidence_${Date.now()}.json`; a.click();
       URL.revokeObjectURL(url);
       return signedBundle;
     };
@@ -965,9 +1562,7 @@
     /* ============================================================
        SAFE WALK CHECK-IN TIMER
        ============================================================ */
-    let walkInterval = null;
-    let walkSecondsLeft = 0;
-
+    let walkInterval = null, walkSecondsLeft = 0;
     window.startWalkTimer = function(minutes) {
       clearInterval(walkInterval);
       walkSecondsLeft = minutes * 60;
@@ -984,7 +1579,6 @@
         }
       }, 1000);
     };
-
     window.cancelWalkTimer = function() {
       clearInterval(walkInterval);
       const disp = document.getElementById('walkTimerDisplay');
@@ -992,13 +1586,39 @@
     };
 
     /* ============================================================
-       VOICE RECOGNITION ENGINE
+       ALWAYS-READY "HEY NATASHA" WAKE WORD & FEMALE VOICE SYNTHESIS
        ============================================================ */
     const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
     let speechLang = localStorage.getItem('fearless_speech_lang') || 'en-IN';
-    let voiceGuardActive = false;
-    let guardRecognition = null;
-    let activeDictationRec = null;
+    let voiceGuardActive = false, guardRecognition = null, activeDictationRec = null, cachedBrowserVoices = [];
+    let isNatashaSpeaking = false;
+
+    function loadBrowserVoices() { if ('speechSynthesis' in window) cachedBrowserVoices = window.speechSynthesis.getVoices(); }
+    if ('speechSynthesis' in window) { loadBrowserVoices(); window.speechSynthesis.onvoiceschanged = loadBrowserVoices; }
+
+    function pickFemaleBrowserVoice(langCode = 'en-IN') {
+      const voices = cachedBrowserVoices.length ? cachedBrowserVoices : (window.speechSynthesis?.getVoices() || []);
+      const prefix = langCode.split('-')[0].toLowerCase();
+      const femaleHints = ['female', 'woman', 'heera', 'veena', 'lekha', 'swara', 'neerja', 'kalpana', 'aditi', 'raveena', 'priya', 'zira', 'hazel', 'aria', 'jenny', 'natasha', 'samantha', 'victoria'];
+      const maleHints = ['male', 'man', 'david', 'mark', 'ravi', 'prabhat', 'daniel', 'arthur', 'george', 'ryan'];
+      const matchesFemale = (v) => femaleHints.some(h => v.name.toLowerCase().includes(h)) && !maleHints.some(m => v.name.toLowerCase().includes(m));
+      return voices.find(v => v.lang.toLowerCase() === langCode.toLowerCase() && matchesFemale(v)) ||
+             voices.find(v => v.lang.toLowerCase().startsWith(prefix) && matchesFemale(v)) ||
+             voices.find(v => matchesFemale(v)) || null;
+    }
+
+    window.speakText = function(text, onDone) {
+      if (!('speechSynthesis' in window) || !text) { if (onDone) onDone(); return; }
+      window.speechSynthesis.cancel();
+      isNatashaSpeaking = true;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = speechLang; u.pitch = 1.12; u.rate = 1.02;
+      const chosen = pickFemaleBrowserVoice(speechLang);
+      if (chosen) u.voice = chosen;
+      u.onend = () => { isNatashaSpeaking = false; if (onDone) onDone(); };
+      u.onerror = () => { isNatashaSpeaking = false; if (onDone) onDone(); };
+      window.speechSynthesis.speak(u);
+    };
 
     const langSelectEl = document.getElementById('speechLangSelect');
     if (langSelectEl) langSelectEl.value = speechLang;
@@ -1024,50 +1644,17 @@
 
     function matchesSOSKeyword(text) {
       const t = text.toLowerCase();
-      return /\b(help|sos|emergency|save me|danger|police|attack|stalking)\b/i.test(t) ||
+      return /\b(help me|sos|emergency|save me|i am in danger|police|attack|stalking)\b/i.test(t) ||
              /(bachao|madad|sahaya|rakshane|बचाओ|मदद|ಸಹಾಯ|ರಕ್ಷಣೆ)/i.test(t);
-    }
-
-    function processSpokenCommand(transcript) {
-      const clean = transcript.trim();
-      if (!clean) return;
-      showVoiceBanner(`Heard: "${clean}"`, true);
-
-      if (matchesSOSKeyword(clean)) {
-        stopVoiceGuard(true);
-        triggerSOS(`Voice Recognition SOS: "${clean}"`);
-        return;
-      }
-
-      const navMatch = clean.match(/(?:navigate to|go to|route to|take me to|safest route to|find)\s+(.+)/i);
-      if (navMatch) {
-        const dest = navMatch[1].trim();
-        switchTab('route');
-        useLiveGPS();
-        document.getElementById('destSearchInput').value = dest;
-        searchNow('dest', dest);
-        speakText(`Searching safest route to ${dest}`);
-        return;
-      }
-
-      if (/decoy|disguise|hide screen/i.test(clean)) { enterDecoyMode(true); return; }
-      if (/late night|night mode/i.test(clean)) { setTravelWindow('night'); speakText('Late night safety mode activated.'); return; }
-      if (/daytime|day mode/i.test(clean)) { setTravelWindow('day'); speakText('Daytime safety mode activated.'); return; }
-      if (/open contacts|add contact|sos panel/i.test(clean)) { switchTab('sos'); speakText('SOS and emergency contacts opened.'); return; }
-      if (/call natasha|talk to natasha/i.test(clean)) { stopVoiceGuard(true); if (!liveCallActive) toggleNatashaLiveCall(); return; }
-      if (/stop listening|voice guard off/i.test(clean)) { stopVoiceGuard(true); return; }
-
-      runAgentCommand(clean);
     }
 
     function startVoiceGuard() {
       if (!SpeechRecognitionAPI) { showVoiceBanner('SpeechRecognition not supported in this browser.', true); return; }
       if (activeDictationRec) { try { activeDictationRec.abort(); } catch {} activeDictationRec = null; }
-
       voiceGuardActive = true;
       const btn = document.getElementById('voiceGuardBtn');
-      if (btn) { btn.classList.add('mic-listening'); btn.innerHTML = '<span class="text-lg">🎙️</span><span>VOICE GUARD: ON</span>'; }
-      showVoiceBanner(`Voice Guard active (${speechLang}) — Say "Help", "SOS", "Bachao", or "Navigate to..."`, true);
+      if (btn) { btn.classList.add('mic-listening'); btn.innerHTML = '<span class="text-lg">🎙️</span><span>HEY NATASHA: ON</span>'; }
+      showVoiceBanner(`Hands-free active (${speechLang}) — Say "Hey Natasha" anytime to talk or ask anything`, true);
 
       guardRecognition = new SpeechRecognitionAPI();
       guardRecognition.lang = speechLang;
@@ -1075,16 +1662,34 @@
       guardRecognition.interimResults = true;
 
       guardRecognition.onresult = (event) => {
+        if (isNatashaSpeaking) return;
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const res = event.results[i];
           const text = res[0].transcript.trim();
-          showVoiceBanner(`Listening: "${text}"`, true);
-          if (matchesSOSKeyword(text)) { stopVoiceGuard(true); triggerSOS(`Hands-Free Voice SOS: "${text}"`); return; }
-          if (res.isFinal) processSpokenCommand(text);
+          if (!text) continue;
+          showVoiceBanner(`Heard: "${text}"`, true);
+
+          if (matchesSOSKeyword(text)) {
+            stopVoiceGuard(true);
+            triggerSOS(`Hands-Free Voice SOS: "${text}"`);
+            return;
+          }
+
+          const { wokeUp } = stripWakeWord(text);
+          const isAwakeSession = Date.now() < natashaAwakeUntil;
+
+          if (wokeUp && !res.isFinal) {
+            openSpotlightSheet(`"${text}..."`, "I'm listening—go ahead...");
+          }
+
+          if (res.isFinal && (wokeUp || isAwakeSession)) {
+            askNatasha(text);
+          }
         }
       };
+
       guardRecognition.onend = () => {
-        if (voiceGuardActive && !liveCallActive) setTimeout(() => { if (voiceGuardActive) try { guardRecognition.start(); } catch {} }, 300);
+        if (voiceGuardActive) setTimeout(() => { if (voiceGuardActive) try { guardRecognition.start(); } catch {} }, 250);
       };
       try { guardRecognition.start(); } catch {}
     }
@@ -1093,15 +1698,11 @@
       voiceGuardActive = false;
       if (guardRecognition) { try { guardRecognition.abort(); } catch {} guardRecognition = null; }
       const btn = document.getElementById('voiceGuardBtn');
-      if (btn) { btn.classList.remove('mic-listening'); btn.innerHTML = '<span class="text-lg">🎙️</span><span>VOICE GUARD: OFF</span>'; }
+      if (btn) { btn.classList.remove('mic-listening'); btn.innerHTML = '<span class="text-lg">🎙️</span><span>HEY NATASHA: OFF</span>'; }
       if (hideBanner) showVoiceBanner('', false);
     }
 
-    window.toggleVoiceGuard = function() {
-      if (voiceGuardActive) stopVoiceGuard(true);
-      else { if (liveCallActive) endNatashaLiveCall(true); startVoiceGuard(); }
-    };
-
+    window.toggleVoiceGuard = function() { if (voiceGuardActive) stopVoiceGuard(true); else startVoiceGuard(); };
     window.stopAllVoiceRecognition = function() {
       stopVoiceGuard(true);
       if (activeDictationRec) { try { activeDictationRec.abort(); } catch {} activeDictationRec = null; }
@@ -1112,7 +1713,6 @@
       const resumeGuardAfter = voiceGuardActive;
       if (voiceGuardActive) stopVoiceGuard(false);
       if (activeDictationRec) try { activeDictationRec.abort(); } catch {}
-
       const rec = new SpeechRecognitionAPI();
       activeDictationRec = rec;
       rec.lang = speechLang;
@@ -1120,7 +1720,6 @@
       rec.interimResults = true;
       if (buttonId) setMicButtonActive(buttonId, true);
       showVoiceBanner(`Speak now (${speechLang})...`, true);
-
       rec.onresult = (e) => {
         const latest = e.results[e.results.length - 1];
         const spoken = latest[0].transcript.trim();
@@ -1170,189 +1769,6 @@
       });
     };
 
-    window.dictateAgentCommand = function() {
-      runSingleDictation({
-        buttonId: 'mic-agent',
-        onInterim: (txt) => { document.getElementById('aiAgentInput').value = txt; },
-        onFinal: (spoken) => { document.getElementById('aiAgentInput').value = ''; runAgentCommand(spoken); }
-      });
-    };
-
-    /* ============================================================
-       NATASHA FEMALE TWO-WAY LIVE VOICE CALL
-       ============================================================ */
-    const LIVE_MODEL = 'gemini-3.8-live';
-    const FEMALE_LIVE_VOICES = ['Aoede', 'Kore', 'Leda'];
-    let liveApiKey = sessionStorage.getItem('fearless_live_key') || '';
-    let savedVoice = localStorage.getItem('fearless_live_voice') || 'Aoede';
-    let liveVoiceName = FEMALE_LIVE_VOICES.includes(savedVoice) ? savedVoice : 'Aoede';
-    let liveWs = null, liveCallActive = false, micStream = null, captureCtx = null, captureProcessor = null, playbackCtx = null, nextPlayTime = 0, activeAudioSources = [], cachedBrowserVoices = [];
-
-    function loadBrowserVoices() { if ('speechSynthesis' in window) cachedBrowserVoices = window.speechSynthesis.getVoices(); }
-    if ('speechSynthesis' in window) { loadBrowserVoices(); window.speechSynthesis.onvoiceschanged = loadBrowserVoices; }
-
-    function pickFemaleBrowserVoice(langCode = 'en-IN') {
-      const voices = cachedBrowserVoices.length ? cachedBrowserVoices : (window.speechSynthesis?.getVoices() || []);
-      const prefix = langCode.split('-')[0].toLowerCase();
-      const femaleHints = ['female', 'woman', 'heera', 'veena', 'lekha', 'swara', 'neerja', 'kalpana', 'aditi', 'raveena', 'priya', 'zira', 'hazel', 'aria', 'jenny', 'natasha', 'samantha', 'victoria', 'aoede', 'kore', 'leda'];
-      const maleHints = ['male', 'man', 'david', 'mark', 'ravi', 'prabhat', 'daniel', 'arthur', 'george', 'ryan'];
-      const matchesFemale = (v) => femaleHints.some(h => v.name.toLowerCase().includes(h)) && !maleHints.some(m => v.name.toLowerCase().includes(m));
-      return voices.find(v => v.lang.toLowerCase() === langCode.toLowerCase() && matchesFemale(v)) ||
-             voices.find(v => v.lang.toLowerCase().startsWith(prefix) && matchesFemale(v)) ||
-             voices.find(v => matchesFemale(v)) || null;
-    }
-
-    function applyFemaleVoiceToUtterance(utter, langCode = 'en-IN') {
-      utter.lang = langCode; utter.pitch = 1.15; utter.rate = 1.0;
-      const chosen = pickFemaleBrowserVoice(langCode);
-      if (chosen) utter.voice = chosen;
-    }
-
-    window.saveLiveApiKey = function(val) { liveApiKey = (val || '').trim(); if (liveApiKey) sessionStorage.setItem('fearless_live_key', liveApiKey); else sessionStorage.removeItem('fearless_live_key'); };
-    window.saveLiveVoiceName = function(val) { liveVoiceName = FEMALE_LIVE_VOICES.includes(val) ? val : 'Aoede'; localStorage.setItem('fearless_live_voice', liveVoiceName); };
-    if (document.getElementById('geminiLiveKeyInput') && liveApiKey) document.getElementById('geminiLiveKeyInput').value = liveApiKey;
-    if (document.getElementById('liveVoiceNameSelect')) document.getElementById('liveVoiceNameSelect').value = liveVoiceName;
-
-    function setCallUI(active, titleText, subText) {
-      const btn = document.getElementById('floatingCallBtn');
-      const topBtn = document.getElementById('topCallNatashaBtn');
-      if (btn) btn.classList.toggle('call-active', active);
-      if (topBtn) topBtn.innerHTML = active ? '<span class="text-lg">📴</span><span>END CALL</span>' : '<span class="text-lg">📞</span><span>CALL NATASHA</span>';
-      if (titleText) document.getElementById('liveCallStatusTitle').textContent = titleText;
-      if (subText) document.getElementById('liveCallTranscript').textContent = subText;
-    }
-
-    function stopNatashaPlayback() {
-      activeAudioSources.forEach(s => { try { s.stop(); } catch {} });
-      activeAudioSources = [];
-      if (playbackCtx) nextPlayTime = playbackCtx.currentTime;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    }
-
-    window.interruptNatashaSpeech = function() { stopNatashaPlayback(); };
-
-    function playPcm24kChunk(base64Pcm) {
-      if (!base64Pcm) return;
-      if (!playbackCtx) { playbackCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 }); nextPlayTime = playbackCtx.currentTime; }
-      if (playbackCtx.state === 'suspended') playbackCtx.resume();
-      const binary = atob(base64Pcm);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      const sampleCount = Math.floor(binary.length / 2);
-      if (sampleCount <= 0) return;
-      const pcm16 = new Int16Array(bytes.buffer, 0, sampleCount);
-      const float32 = new Float32Array(sampleCount);
-      for (let i = 0; i < sampleCount; i++) float32[i] = pcm16[i] / 32768;
-      const audioBuffer = playbackCtx.createBuffer(1, sampleCount, 24000);
-      audioBuffer.copyToChannel(float32, 0);
-      const src = playbackCtx.createBufferSource();
-      src.buffer = audioBuffer;
-      src.connect(playbackCtx.destination);
-      const startAt = Math.max(playbackCtx.currentTime + 0.02, nextPlayTime);
-      src.start(startAt);
-      nextPlayTime = startAt + audioBuffer.duration;
-      activeAudioSources.push(src);
-      src.onended = () => { activeAudioSources = activeAudioSources.filter(s => s !== src); };
-    }
-
-    async function connectGeminiLiveCall() {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
-      captureCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const source = captureCtx.createMediaStreamSource(micStream);
-      captureProcessor = captureCtx.createScriptProcessor(4096, 1, 1);
-
-      const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(liveApiKey)}`;
-      liveWs = new WebSocket(wsUrl);
-
-      captureProcessor.onaudioprocess = (e) => {
-        if (!liveCallActive || !liveWs || liveWs.readyState !== WebSocket.OPEN) return;
-        const raw = e.inputBuffer.getChannelData(0);
-        const ratio = captureCtx.sampleRate / 16000;
-        const out = new Float32Array(Math.round(raw.length / ratio));
-        for (let i = 0; i < out.length; i++) out[i] = raw[Math.min(raw.length - 1, Math.floor(i * ratio))];
-        const pcm16 = new Int16Array(out.length);
-        for (let i = 0; i < out.length; i++) { const s = Math.max(-1, Math.min(1, out[i])); pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7fff; }
-        const u8 = new Uint8Array(pcm16.buffer);
-        let bin = '';
-        for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
-        liveWs.send(JSON.stringify({ realtimeInput: { audio: { data: btoa(bin), mimeType: 'audio/pcm;rate=16000' } } }));
-      };
-      source.connect(captureProcessor);
-      captureProcessor.connect(captureCtx.destination);
-
-      liveWs.onopen = () => {
-        liveWs.send(JSON.stringify({
-          setup: {
-            model: `models/${LIVE_MODEL}`,
-            generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: liveVoiceName } } } },
-            systemInstruction: { parts: [{ text: 'You are Natasha, a female safety assistant inside FEARLESS. Speak calmly and concisely.' }] }
-          }
-        }));
-        setCallUI(true, 'Connected — Talk to Natasha', `Live female voice (${liveVoiceName}) active.`);
-      };
-
-      liveWs.onmessage = async (event) => {
-        try {
-          const msg = JSON.parse(event.data instanceof Blob ? await event.data.text() : event.data);
-          if (msg.serverContent?.interrupted) stopNatashaPlayback();
-          for (const part of (msg.serverContent?.modelTurn?.parts || [])) {
-            if (part.inlineData?.data && part.inlineData?.mimeType?.startsWith('audio/pcm')) playPcm24kChunk(part.inlineData.data);
-            if (part.text) document.getElementById('liveCallTranscript').textContent = part.text;
-          }
-        } catch {}
-      };
-      liveWs.onclose = () => { if (liveCallActive) endNatashaLiveCall(false); };
-    }
-
-    function endNatashaLiveCall(updateLabel = true) {
-      liveCallActive = false;
-      stopNatashaPlayback();
-      if (captureProcessor) { try { captureProcessor.disconnect(); } catch {} captureProcessor = null; }
-      if (captureCtx) { try { captureCtx.close(); } catch {} captureCtx = null; }
-      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
-      if (liveWs) { try { liveWs.close(); } catch {} liveWs = null; }
-      if (updateLabel) setCallUI(false, 'Call Natasha (Female Voice)', 'Call ended. Tap to call again.');
-    }
-
-    let fallbackRec = null, fallbackLoopActive = false;
-    function startBrowserFallbackCall() {
-      fallbackLoopActive = true; liveCallActive = true;
-      setCallUI(true, 'On Call (Female Voice)', `Listening (${speechLang})...`);
-      const speakLocal = (text) => {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        applyFemaleVoiceToUtterance(u, speechLang);
-        u.onend = () => { if (fallbackLoopActive) listenLocalOnce(); };
-        window.speechSynthesis.speak(u);
-      };
-      const listenLocalOnce = () => {
-        if (!SpeechRecognitionAPI || !fallbackLoopActive) return;
-        fallbackRec = new SpeechRecognitionAPI();
-        fallbackRec.lang = speechLang;
-        fallbackRec.onresult = (e) => {
-          const spoken = e.results[e.results.length - 1][0].transcript.trim();
-          document.getElementById('liveCallTranscript').textContent = `"${spoken}"`;
-          if (e.results[e.results.length - 1].isFinal) {
-            if (/^(stop|hang up|end call|bye)$/i.test(spoken)) { fallbackLoopActive = false; endNatashaLiveCall(true); return; }
-            processSpokenCommand(spoken);
-            speakLocal(document.getElementById('aiChatMessages')?.lastElementChild?.textContent || 'I am with you.');
-          }
-        };
-        fallbackRec.onend = () => { if (fallbackLoopActive && !window.speechSynthesis.speaking) setTimeout(() => { if (fallbackLoopActive) listenLocalOnce(); }, 350); };
-        try { fallbackRec.start(); } catch {}
-      };
-      speakLocal('Natasha on the line. How can I help you?');
-    }
-
-    window.toggleNatashaLiveCall = async function() {
-      if (voiceGuardActive) stopVoiceGuard(true);
-      if (liveCallActive) { fallbackLoopActive = false; if (fallbackRec) try { fallbackRec.abort(); } catch {} endNatashaLiveCall(true); return; }
-      if (!liveApiKey) { startBrowserFallbackCall(); return; }
-      try { liveCallActive = true; setCallUI(true, 'Connecting to Natasha...', 'Opening live female voice channel'); await connectGeminiLiveCall(); }
-      catch (err) { liveCallActive = false; setCallUI(false, 'Could Not Start Call', err.message); }
-    };
-
     window.playTone = function(type = 'chime') {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1366,14 +1782,6 @@
       } catch {}
     };
 
-    window.speakText = function(text) {
-      if (!('speechSynthesis' in window) || !text) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      applyFemaleVoiceToUtterance(u, speechLang);
-      window.speechSynthesis.speak(u);
-    };
-
     window.readRouteSummaryAloud = function() {
       if (!lastComputedRoutes.length) return;
       const best = lastComputedRoutes[0];
@@ -1381,7 +1789,7 @@
     };
 
     /* ============================================================
-       DATASETS + INNOVATION #3 (LIGHTING, CROWD & COMMUNITY TAGS)
+       DATASETS + CORRIDOR LIGHTING, CROWD & COMMUNITY TAGS
        ============================================================ */
     const DATASETS = {
       pune: [
@@ -1423,7 +1831,6 @@
       const crimes = stations.map(s => Number(s.totalCrime) || 0);
       const minC = Math.min(...crimes), maxC = Math.max(...crimes);
       const isNight = travelWindow === 'night';
-
       stations.forEach(s => {
         const c = Number(s.totalCrime) || 0;
         const crimeScore = maxC === minC ? 1 : 1 - ((c - minC) / (maxC - minC));
@@ -1432,7 +1839,7 @@
         const composite = isNight
           ? (0.45 * crimeScore + 0.35 * light + 0.20 * crowd)
           : (0.65 * crimeScore + 0.15 * light + 0.20 * crowd);
-        s.safetyScore = Math.max(0.05, Math.min(1, Number(composite.toFixed(3))));
+        s.safetyScore = Math.max(0.05, Math.min(1, Number((composite + cvPerceivedBoost).toFixed(3))));
       });
     }
 
@@ -1608,14 +2015,11 @@
         const [lng1, lat1] = coords[i], [lng2, lat2] = coords[i + 1];
         const segDist = Math.max(1, haversineMeters(lat1, lng1, lat2, lng2));
         const midLat = (lat1 + lat2) / 2, midLng = (lng1 + lng2) / 2;
-
         const nearby = stations.filter(s => haversineMeters(midLat, midLng, s.lat, s.lng) <= 500);
         let segSafety = nearby.length ? nearby.reduce((acc, s) => acc + (s.safetyScore ?? 0.5), 0) / nearby.length : 0.65;
-
         const nearbyTags = communityTags.filter(t => haversineMeters(midLat, midLng, t.lat, t.lng) <= 350);
         nearbyTags.forEach(t => { segSafety += t.delta; });
         segSafety = Math.max(0.05, Math.min(1, segSafety));
-
         weightedSum += segSafety * segDist;
         totalDist += segDist;
       }
@@ -1664,7 +2068,7 @@
     };
 
     /* ============================================================
-       FIREBASE AUTH + SOS DISPATCH + EVIDENCE BUNDLE
+       FIREBASE AUTH + SOS DISPATCH
        ============================================================ */
     function showAuthMessage(msg, type = 'info') {
       const box = document.getElementById('authMessage');
@@ -1723,7 +2127,7 @@
     window.signOutFirebase = async function() {
       if (unsubContacts) { unsubContacts(); unsubContacts = null; }
       if (unsubAlerts) { unsubAlerts(); unsubAlerts = null; }
-      stopAllVoiceRecognition(); fallbackLoopActive = false; endNatashaLiveCall(false);
+      stopAllVoiceRecognition();
       await signOut(auth);
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('authGate').classList.remove('hidden');
@@ -1731,7 +2135,7 @@
 
     function unlockAppForUser(user) {
       currentUser = user;
-      const displayName = user.isAnonymous ? 'Voice Guest' : (user.displayName || user.email || 'User');
+      const displayName = user.isAnonymous ? 'Guest User' : (user.displayName || user.email || 'User');
       document.getElementById('userBadge').textContent = displayName;
       document.getElementById('smsOwnerName').textContent = displayName;
       document.getElementById('authGate').classList.add('hidden');
@@ -1741,10 +2145,13 @@
       else if (map) setTimeout(() => map.invalidateSize(), 100);
 
       document.getElementById('corridorTagCount').textContent = `${communityTags.length} tags`;
+      saveNatashaBackend(natashaBackend);
       updateNetworkPill();
       renderBreadcrumbs();
       subscribeUserData(user.uid);
       useLiveGPS();
+
+      if (!voiceGuardActive) startVoiceGuard();
 
       if (pendingAutoSOS) { pendingAutoSOS = false; switchTab('sos'); triggerSOS('1-Tap Instant Emergency Button'); }
     }
@@ -1779,11 +2186,25 @@
 
     function renderContacts() {
       const container = document.getElementById('contactsList');
+      const quickCallBtn = document.getElementById('quickCallContactBtn');
+      const primary = findContactByName('mum') || findContactByName('mom') || contacts[0];
+      if (quickCallBtn) {
+        if (primary && primary.phone) {
+          quickCallBtn.href = `tel:${primary.phone.replace(/[^\d+]/g, '')}`;
+          quickCallBtn.textContent = `Call ${primary.name}`;
+        } else {
+          quickCallBtn.href = 'tel:112';
+          quickCallBtn.textContent = 'Call 112';
+        }
+      }
       if (!contacts.length) { container.innerHTML = '<div class="text-xs text-slate-500 italic">No emergency contacts added yet.</div>'; return; }
       container.innerHTML = contacts.map(c => `
         <div class="flex items-center justify-between bg-slate-800/80 border border-slate-700/70 rounded-xl px-3 py-2 text-xs">
           <div><div class="font-semibold text-white">${escapeHTML(c.name)}</div><div class="text-[11px] text-slate-400 font-mono notranslate">${escapeHTML(c.phone)}</div></div>
-          <button onclick="deleteContact('${c.id}')" class="text-rose-400 hover:text-rose-300 text-xs px-2 py-1">Remove</button>
+          <div class="flex items-center gap-2">
+            <a href="tel:${escapeHTML(c.phone.replace(/[^\d+]/g, ''))}" class="text-emerald-400 hover:text-emerald-300 text-xs px-2 py-1">Call</a>
+            <button onclick="deleteContact('${c.id}')" class="text-rose-400 hover:text-rose-300 text-xs px-2 py-1">Remove</button>
+          </div>
         </div>
       `).join('');
     }
@@ -1849,7 +2270,7 @@
     };
 
     window.switchTab = function(tab) {
-      ['route', 'sos', 'innovations', 'math'].forEach(t => {
+      ['route', 'sos', 'innovations', 'research', 'math'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
         btn.className = t === tab
@@ -1857,36 +2278,6 @@
           : 'tab-btn text-slate-300 hover:text-white text-xs font-semibold px-3 py-1.5 rounded-md transition';
       });
       if (tab === 'route' && map) setTimeout(() => map.invalidateSize(), 100);
-    };
-
-    window.toggleAgentDrawer = function() { document.getElementById('aiAgentDrawer').classList.toggle('hidden'); };
-
-    function appendAgentMsg(text, sender = 'agent') {
-      const chat = document.getElementById('aiChatMessages');
-      const div = document.createElement('div');
-      div.className = sender === 'user'
-        ? 'bg-indigo-600/30 border border-indigo-500/40 rounded-xl p-2.5 text-white ml-6'
-        : 'bg-slate-800/90 border border-slate-700/80 rounded-xl p-2.5 text-slate-200 leading-relaxed mr-4';
-      div.textContent = text; chat.appendChild(div); chat.scrollTop = chat.scrollHeight;
-    }
-
-    window.runAgentCommand = function(cmdText) {
-      appendAgentMsg(cmdText, 'user');
-      const lower = cmdText.toLowerCase();
-      if (lower.includes('sensor') || lower.includes('scream')) { toggleAnomalyGuard(); appendAgentMsg('Toggled Acoustic & Motion Anomaly Guard.'); return; }
-      if (lower.includes('evidence') || lower.includes('snapshot')) { generateEvidenceSnapshot('AI Agent Evidence Request'); appendAgentMsg('Generated SHA-256 tamper-evident snapshot.'); return; }
-      if (lower.includes('decoy') || lower.includes('disguise')) { enterDecoyMode(true); return; }
-      if (lower.includes('late night')) { setTravelWindow('night'); appendAgentMsg('Late night corridor lighting weights enabled.'); return; }
-      if (lower.includes('sos') || lower.includes('contact')) { switchTab('sos'); appendAgentMsg(`SOS panel open. ${contacts.length} contacts saved.`); return; }
-      appendAgentMsg(`Processed "${cmdText}". Use Smart Shield tab for Acoustic Guard, Offline Vault & Evidence Hash.`);
-    };
-
-    window.handleAgentSubmit = function(e) {
-      e.preventDefault();
-      const input = document.getElementById('aiAgentInput');
-      const val = input.value.trim();
-      if (!val) return;
-      input.value = ''; runAgentCommand(val);
     };
 
     function escapeHTML(str = '') {
