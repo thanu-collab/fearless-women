@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FEARLESS — Women Safety Software & AI Natasha</title>
+  <title>AegisShield — Smart Security System for Women Safety</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -126,10 +126,10 @@
     <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-5 my-auto">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-600 to-purple-700 flex items-center justify-center font-bold text-xl shadow-lg notranslate">F</div>
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-600 to-purple-700 flex items-center justify-center font-bold text-xl shadow-lg notranslate">A</div>
           <div>
-            <h2 class="font-bold text-lg text-white">FEARLESS Secure Access</h2>
-            <p class="text-xs text-slate-400 notranslate">Proactive Safety + AI Natasha ("Hey Natasha")</p>
+            <h2 class="font-bold text-base text-white leading-snug">AegisShield — Smart Security System for Women Safety</h2>
+            <p class="text-xs text-slate-400">Proactive Safety + Conversational AI Natasha</p>
           </div>
         </div>
         <div id="google_translate_element_auth" class="notranslate"></div>
@@ -209,11 +209,10 @@
     <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-50 backdrop-blur">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-purple-700 flex items-center justify-center font-bold text-lg shadow-lg notranslate">F</div>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-purple-700 flex items-center justify-center font-bold text-lg shadow-lg notranslate">A</div>
           <div>
-            <h1 class="font-bold text-lg tracking-tight text-white flex items-center flex-wrap gap-1.5">
-              <span class="notranslate">FEARLESS</span>
-              <span class="text-xs font-medium bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full">Proactive Safety + AI Natasha</span>
+            <h1 class="font-bold text-base sm:text-lg tracking-tight text-white flex items-center flex-wrap gap-1.5">
+              <span>AegisShield — Smart Security System for Women Safety</span>
               <span id="networkStatusPill" class="text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full notranslate">● ONLINE • VAULT SYNCED</span>
             </h1>
             <p class="text-xs text-slate-400">Say <strong>"Hey Natasha"</strong> anytime — full conversational AI assistant + safety shield</p>
@@ -832,7 +831,7 @@
 
       <div id="natashaChatMessages" class="p-3 space-y-2.5 h-80 overflow-y-auto text-xs">
         <div class="bg-slate-800/90 border border-emerald-500/20 rounded-xl p-3 text-slate-200 leading-relaxed whitespace-pre-wrap">
-          Hi! I’m <strong>Natasha</strong>, your personal AI assistant—just like talking to ChatGPT, Gemini, or Google Assistant. Ask me anything (studies, coding, general questions, safety advice, or just chat), or say <strong>"Hey Natasha"</strong> hands-free anytime.
+          Hi! I’m <strong>Natasha</strong>, your personal AI assistant inside <strong>AegisShield — Smart Security System for Women Safety</strong>. Ask me anything (studies, coding, general questions, safety advice, or just chat), or say <strong>"Hey Natasha"</strong> hands-free anytime.
         </div>
       </div>
 
@@ -1052,7 +1051,7 @@
       }
 
       if (/^(?:what(?:'s| is) your name|who are you|introduce yourself)\??$/i.test(lower)) {
-        return "I'm Natasha—your personal AI assistant built into FEARLESS. Just like ChatGPT or Gemini, you can ask me any question about coding, studies, daily life, or safety, and you can also say 'Hey Natasha' hands-free to call contacts, send your GPS location, or check the safest route.";
+        return "I'm Natasha—your personal AI assistant inside AegisShield, the Smart Security System for Women Safety. Just like ChatGPT or Gemini, you can ask me any question about coding, studies, daily life, or safety, and you can also say 'Hey Natasha' hands-free to call contacts, send your GPS location, or check the safest route.";
       }
 
       if (matchesSOSKeyword(lower)) {
@@ -1125,7 +1124,7 @@
       const safestZone = sorted[0]?.name || 'main road';
 
       const systemPrompt =
-        `You are Natasha, a helpful, intelligent, natural conversational AI assistant (just like ChatGPT, Gemini, or Google Assistant) integrated into the FEARLESS personal safety app. ` +
+        `You are Natasha, a helpful, intelligent, natural conversational AI assistant (just like ChatGPT, Gemini, or Google Assistant) integrated into AegisShield — Smart Security System for Women Safety. ` +
         `Your name is Natasha. Answer ANY question the user asks—general knowledge, engineering/coding, math, study help, life advice, casual conversation, or personal safety—with clarity, warmth, and intelligence. ` +
         `Maintain conversation continuity across turns. Keep spoken-friendly answers clear and concise (2 to 4 sentences unless detailed code/explanation is requested). ` +
         `Live app context (only mention if relevant): Region=${currentRegion}, TravelMode=${travelWindow}, GPS=${currentCoords.lat.toFixed(4)},${currentCoords.lng.toFixed(4)}, SafestZone=${safestZone}, Contacts=${contacts.map(c => c.name).join(', ') || 'none'}.`;
@@ -1166,7 +1165,6 @@
         return data?.choices?.[0]?.message?.content?.trim() || null;
       }
 
-      // Primary Free Zero-Key OpenAI-Compatible Endpoint (text.pollinations.ai)
       try {
         const postRes = await fetch('https://text.pollinations.ai/', {
           method: 'POST',
@@ -1187,7 +1185,6 @@
         }
       } catch {}
 
-      // Secondary Free Zero-Key Fallback Endpoint (gen.pollinations.ai)
       const recentTurns = natashaConversationHistory.slice(-4).map(m => `${m.role}: ${m.text}`).join('\n');
       const fullPrompt = `${systemPrompt}\n\nRecent chat:\n${recentTurns}\n\nUser: ${userQuestion}\nNatasha:`;
       const getRes = await fetch(`https://gen.pollinations.ai/text/${encodeURIComponent(fullPrompt)}`);
@@ -1532,7 +1529,7 @@
       const userNote = document.getElementById('evidenceNoteInput')?.value.trim() || '';
 
       const payload = {
-        app: 'FEARLESS Women Safety Evidence Bundle',
+        app: 'AegisShield Smart Security System Evidence Bundle',
         timestampISO: new Date().toISOString(),
         triggerReason,
         user: currentUser?.email || currentUser?.uid || 'Guest',
@@ -1554,7 +1551,7 @@
 
       const blob = new Blob([JSON.stringify(signedBundle, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `FEARLESS_Evidence_${Date.now()}.json`; a.click();
+      const a = document.createElement('a'); a.href = url; a.download = `AegisShield_Evidence_${Date.now()}.json`; a.click();
       URL.revokeObjectURL(url);
       return signedBundle;
     };
